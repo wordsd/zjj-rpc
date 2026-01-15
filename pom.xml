@@ -26,6 +26,7 @@
         <module>example-consumer</module>
         <module>example-provider</module>
         <module>zjj-rpc-easy</module>
+        <module>zjj-rpc-core</module>
     </modules>
     <scm>
         <connection/>
