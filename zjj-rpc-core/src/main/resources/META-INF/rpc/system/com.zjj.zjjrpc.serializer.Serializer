@@ -1,0 +1,3 @@
+jdk=com.zjj.zjjrpc.serializer.JdkSerializer
+hessian=com.zjj.zjjrpc.serializer.HessianSerializer
+kryo=com.zjj.zjjrpc.serializer.KryoSerializer

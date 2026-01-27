@@ -1,7 +1,7 @@
 package com.zjj.zjjrpc.model;
 
 
-
+import com.zjj.zjjrpc.constant.RpcConstant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -27,6 +27,8 @@ public class RpcRequest implements Serializable {
      * 方法名称
      */
     private String methodName;
+
+    private String serviceVersion = RpcConstant.DEFAULT_Service_VERSION;
 
     /**
      * 参数类型列表

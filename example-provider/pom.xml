@@ -24,6 +24,13 @@
             <version>3.8.1</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>io.etcd</groupId>
+            <artifactId>jetcd-core</artifactId>
+            <!-- 请根据你的项目需求选择合适的版本，0.7.x 是比较常用的稳定版 -->
+            <version>0.7.7</version>
+        </dependency>
+
 
         <dependency>
             <groupId>com.zjj</groupId>

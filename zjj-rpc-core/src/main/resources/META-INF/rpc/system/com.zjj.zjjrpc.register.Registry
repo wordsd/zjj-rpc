@@ -1,0 +1,1 @@
+etcd=com.zjj.zjjrpc.register.EtcdRegistry

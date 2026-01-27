@@ -1,6 +1,8 @@
 package com.zjj.zjjrpc.config;
 
 import com.zjj.zjjrpc.constant.RpcConstant;
+import com.zjj.zjjrpc.register.Registry;
+import com.zjj.zjjrpc.register.RegistryFactory;
 import com.zjj.zjjrpc.utils.ConfigUtils;
 import lombok.extern.slf4j.Slf4j;
 
@@ -16,6 +18,13 @@ public class RpcApplication {
     public static void init(RpcConfig newRpcConfig) {
         rpcConfig = newRpcConfig;
         log.info("rpc init ,config:{}", newRpcConfig.toString());
+        //初始化注册中心
+        Registry registry = RegistryFactory.getInstance(rpcConfig.getRegistryConfig().getRegistry());
+        registry.init(rpcConfig.getRegistryConfig());
+        log.info("registry init, config:{}", rpcConfig.getRegistryConfig().toString());
+        //创建并注册ShutdownHook,JVM关闭时执行操作
+        Runtime.getRuntime().addShutdownHook(new Thread(registry::destroy));
+
     }
 
     /**

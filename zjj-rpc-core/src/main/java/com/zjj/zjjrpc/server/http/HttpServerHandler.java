@@ -1,10 +1,11 @@
-package com.zjj.zjjrpc.server;
+package com.zjj.zjjrpc.server.http;
 
+import com.zjj.zjjrpc.config.RpcApplication;
 import com.zjj.zjjrpc.model.RpcRequest;
 import com.zjj.zjjrpc.model.RpcResponse;
 import com.zjj.zjjrpc.register.LocalRegister;
-import com.zjj.zjjrpc.serializer.JdkSerializer;
 import com.zjj.zjjrpc.serializer.Serializer;
+import com.zjj.zjjrpc.serializer.SerializerFactory;
 import io.vertx.core.Handler;
 import io.vertx.core.buffer.Buffer;
 import io.vertx.core.http.HttpServerRequest;
@@ -21,7 +22,7 @@ public class HttpServerHandler implements Handler<HttpServerRequest> {
     @Override
     public void handle(HttpServerRequest request) {
         //指定序列化器
-        final Serializer serializer = new JdkSerializer();
+        final Serializer serializer = SerializerFactory.getInstance(RpcApplication.getConfig().getSerializer());
         //记录日志
        log.info("收到请求:{}", request.path());
         //异步处理Http请求

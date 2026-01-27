@@ -3,7 +3,7 @@ package com.zjj;
 import com.zjj.example.service.UserService;
 import com.zjj.zjjrpc.register.LocalRegister;
 import com.zjj.zjjrpc.server.HttpServer;
-import com.zjj.zjjrpc.server.VertxHttpServer;
+import com.zjj.zjjrpc.server.http.VertxHttpServer;
 
 /**
  * Hello world!

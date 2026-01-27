@@ -1,5 +1,6 @@
 package com.zjj.zjjrpc.config;
 
+import com.zjj.zjjrpc.constant.SerializerKeys;
 import lombok.Data;
 
 /**
@@ -23,4 +24,16 @@ public class RpcConfig {
      * 服务器端口
      */
     private int serverPort = 8080;
+    /**
+     * 是否开启mock
+     */
+    private boolean mock = false;
+    /**
+     * 序列化方式
+     */
+    private String serializer = SerializerKeys.JDK;
+    /**
+     * 注册中心配置
+     */
+    private RegistryConfig registryConfig = new RegistryConfig();
 }
