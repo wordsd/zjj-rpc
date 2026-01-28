@@ -1,0 +1,3 @@
+roundRobin=com.zjj.zjjrpc.loadbalancer.RoundRobinLoadBalancer
+random=com.zjj.zjjrpc.loadbalancer.RandomLoadBalancer
+consistentHash=com.zjj.zjjrpc.loadbalancer.ConsistentHashLoadBalancer

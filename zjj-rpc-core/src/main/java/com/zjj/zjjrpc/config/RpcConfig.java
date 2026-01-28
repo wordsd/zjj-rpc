@@ -1,6 +1,8 @@
 package com.zjj.zjjrpc.config;
 
 import com.zjj.zjjrpc.constant.SerializerKeys;
+import com.zjj.zjjrpc.loadbalancer.LoadBalancer;
+import com.zjj.zjjrpc.loadbalancer.LoadBalancerKeys;
 import lombok.Data;
 
 /**
@@ -36,4 +38,9 @@ public class RpcConfig {
      * 注册中心配置
      */
     private RegistryConfig registryConfig = new RegistryConfig();
+    /**
+     * 负载均衡器
+     */
+    private String loadBalance = LoadBalancerKeys.ROUND_ROBIN;
+
 }

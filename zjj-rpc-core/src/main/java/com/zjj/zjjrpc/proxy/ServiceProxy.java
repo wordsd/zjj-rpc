@@ -1,31 +1,25 @@
 package com.zjj.zjjrpc.proxy;
-
 import com.zjj.zjjrpc.config.RpcApplication;
 import com.zjj.zjjrpc.config.RpcConfig;
 import com.zjj.zjjrpc.constant.RpcConstant;
+import com.zjj.zjjrpc.loadbalancer.LoadBalancer;
+import com.zjj.zjjrpc.loadbalancer.LoadBalancerFactory;
 import com.zjj.zjjrpc.model.RpcRequest;
 import com.zjj.zjjrpc.model.RpcResponse;
 import com.zjj.zjjrpc.model.ServiceMetaInfo;
-import com.zjj.zjjrpc.protocol.*;
 import com.zjj.zjjrpc.register.Registry;
 import com.zjj.zjjrpc.register.RegistryFactory;
 import com.zjj.zjjrpc.serializer.Serializer;
 import com.zjj.zjjrpc.serializer.SerializerFactory;
-
 import com.zjj.zjjrpc.server.tcp.VertxTcpClient;
-import io.vertx.core.Vertx;
-import io.vertx.core.net.NetClient;
-
-
 import java.io.IOException;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
+import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
+import java.util.Map;
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.IdUtil;
-import io.vertx.core.buffer.Buffer;
+
 
 
 /**
@@ -65,7 +59,13 @@ public class ServiceProxy implements InvocationHandler {
             if (CollUtil.isEmpty(serviceMetaInfoList)) {
                 throw new RuntimeException("暂无服务地址");
             }
-            ServiceMetaInfo selectedServiceMetaInfo = serviceMetaInfoList.get(0);
+
+            // 负载均衡
+            LoadBalancer loadBalancer = LoadBalancerFactory.getInstance(rpcConfig.getLoadBalance());
+            //将方法名（请求路径）作为负载均衡参数
+            Map<String, Object> requestParams = new HashMap<>();
+            requestParams.put("methodName", rpcRequest.getMethodName());
+            ServiceMetaInfo selectedServiceMetaInfo = loadBalancer.select( requestParams,serviceMetaInfoList);
             // 发送 TCP 请求
             RpcResponse rpcResponse = VertxTcpClient.doRequest(rpcRequest, selectedServiceMetaInfo);
             return rpcResponse.getData();
