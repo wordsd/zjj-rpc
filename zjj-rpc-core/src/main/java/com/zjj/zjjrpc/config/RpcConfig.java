@@ -1,7 +1,8 @@
 package com.zjj.zjjrpc.config;
 
 import com.zjj.zjjrpc.constant.SerializerKeys;
-import com.zjj.zjjrpc.loadbalancer.LoadBalancer;
+import com.zjj.zjjrpc.fault.retry.RetryStrategyKeys;
+import com.zjj.zjjrpc.fault.tolerant.TolerantStrategyKeys;
 import com.zjj.zjjrpc.loadbalancer.LoadBalancerKeys;
 import lombok.Data;
 
@@ -42,5 +43,13 @@ public class RpcConfig {
      * 负载均衡器
      */
     private String loadBalance = LoadBalancerKeys.ROUND_ROBIN;
+    /**
+     * 重试策略
+     */
+    private String retryStrategy = RetryStrategyKeys.NO;
 
+    /**
+     * 容错策略
+     */
+    private String faultTolerance = TolerantStrategyKeys.FAIL_FAST;
 }

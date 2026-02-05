@@ -1,0 +1,2 @@
+no=com.zjj.zjjrpc.fault.retry.NoRetryStrategy
+fixedInterval=com.zjj.zjjrpc.fault.retry.FixedIntervalRetryStrategy

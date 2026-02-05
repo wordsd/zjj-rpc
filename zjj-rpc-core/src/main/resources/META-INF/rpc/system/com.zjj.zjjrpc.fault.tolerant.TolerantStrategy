@@ -1,0 +1,4 @@
+failBack=com.zjj.zjjrpc.fault.tolerant.FailBackTolerantStrategy
+failFast=com.zjj.zjjrpc.fault.tolerant.FailFastTolerantStrategy
+failOver=com.zjj.zjjrpc.fault.tolerant.FailOverTolerantStrategy
+failSafe=com.zjj.zjjrpc.fault.tolerant.FailSafeTolerantStrategy

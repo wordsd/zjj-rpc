@@ -3,6 +3,7 @@ package com.zjj.example.consumer;
 
 import com.zjj.example.model.User;
 import com.zjj.example.service.UserService;
+import com.zjj.zjjrpc.bootstrap.ConsumerBootstrap;
 import com.zjj.zjjrpc.proxy.ServiceProxyFactory;
 
 /**
@@ -12,6 +13,9 @@ import com.zjj.zjjrpc.proxy.ServiceProxyFactory;
 public class ConsumerExample {
 
     public static void main(String[] args) {
+
+        //服务消费者初始化
+        ConsumerBootstrap.init();
         // 获取代理
         UserService userService = ServiceProxyFactory.getProxy(UserService.class);
         User user = new User();
@@ -23,7 +27,5 @@ public class ConsumerExample {
         } else {
             System.out.println("user == null");
         }
-        int number = userService.getNumber();
-        System.out.println(number);
     }
 }
